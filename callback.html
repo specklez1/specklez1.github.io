@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla login code</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 560px; margin: 48px auto; padding: 0 20px; color: #111; }
+  h1 { font-size: 22px; }
+  code { display: block; word-break: break-all; background: #f2f2f2; padding: 16px; border-radius: 8px; font-size: 14px; }
+  button { margin-top: 16px; padding: 12px 20px; font-size: 16px; border: 0; border-radius: 8px; background: #111; color: #fff; }
+  .err { color: #b00020; }
+</style>
+</head>
+<body>
+  <h1>Your Tesla login code</h1>
+  <p id="help">Copy this code and paste it into the "Setup" workflow on GitHub. It expires in a few minutes.</p>
+  <code id="code">No code found in this link.</code>
+  <button id="copy">Copy code</button>
+  <script>
+    var p = new URLSearchParams(location.search);
+    var code = p.get("code");
+    var el = document.getElementById("code");
+    if (code) { el.textContent = code; }
+    else if (p.get("error")) { el.textContent = p.get("error") + ": " + (p.get("error_description") || ""); el.className = "err"; }
+    document.getElementById("copy").onclick = function () {
+      if (code && navigator.clipboard) navigator.clipboard.writeText(code).then(function () {
+        document.getElementById("copy").textContent = "Copied";
+      });
+    };
+  </script>
+</body>
+</html>
